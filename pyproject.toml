@@ -1,0 +1,61 @@
+[build-system]
+requires = ["uv_build>=0.7.2,<0.10"]
+build-backend = "uv_build"
+
+[project]
+name = "disks2"
+version = "0.1.0"
+description = "A tool to detect and measure disks in images."
+readme = "README.md"
+requires-python = ">=3.9"
+authors = [{name = "Gabriel S. Gerlero", email = "ggerlero@cimec.unl.edu.ar"}]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: Apache Software License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Topic :: Scientific/Engineering :: Image Recognition",
+    "Topic :: Scientific/Engineering :: Image Processing",
+    "Typing :: Typed",
+]
+dependencies = [
+    "cyclopts>=3.24,<4",
+    "matplotlib>=3,<4",
+    "numpy>=2,<3",
+    "opencv-contrib-python>=4.12,<5",
+    "polars[xlsxwriter]>=1.34,<2",
+    "scipy>=1.13,<2",
+]
+
+[project.urls]
+Homepage = "https://github.com/gerlero/disks2"
+Repository = "https://github.com/gerlero/disks2"
+
+[project.scripts]
+disks2 = "disks2.__main__:app"
+
+[tool.uv.build-backend]
+module-root = "."
+
+[dependency-groups]
+dev = [
+    "pytest>8,<9",
+    "ruff",
+    "ty",
+]
+
+[tool.ruff.lint]
+extend-select = ["ALL"]
+extend-ignore = [
+    "COM812",
+    "D",
+    "S101",
+    "T201",
+]
