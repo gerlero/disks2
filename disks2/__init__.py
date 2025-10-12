@@ -76,11 +76,14 @@ _DISK_CENTERS = np.array(
 
 
 def perspective_crop(img: np.ndarray, /) -> np.ndarray:
+    gray = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)
+    blurred = cv2.medianBlur(gray, 25)
+
     corners, ids, rejected = _ARUCO_DETECTOR.detectMarkers(
-        img, _ARUCO_MARKER_CORNERS, _ARUCO_IDS
+        blurred, _ARUCO_MARKER_CORNERS, _ARUCO_IDS
     )
     corners, ids, rejected, _ = _ARUCO_DETECTOR.refineDetectedMarkers(
-        img, _ARUCO_BOARD, corners, ids, rejected
+        gray, _ARUCO_BOARD, corners, ids, rejected
     )
 
     if ids is None:
