@@ -77,7 +77,7 @@ _DISK_CENTERS = np.array(
 
 def perspective_crop(img: np.ndarray, /) -> np.ndarray:
     gray = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)
-    blurred = cv2.medianBlur(gray, 25)
+    blurred = cv2.GaussianBlur(gray, (3, 3), 0)
 
     corners, ids, rejected = _ARUCO_DETECTOR.detectMarkers(
         blurred, _ARUCO_MARKER_CORNERS, _ARUCO_IDS
@@ -88,6 +88,12 @@ def perspective_crop(img: np.ndarray, /) -> np.ndarray:
 
     if ids is None:
         msg = "No ArUco markers detected."
+        raise ValueError(msg)
+
+    ids = np.ravel(ids)
+
+    if len(ids) == 1:
+        msg = "Only one ArUco marker detected (need at least two)."
         raise ValueError(msg)
 
     dst, src = _ARUCO_BOARD.matchImagePoints(corners, ids)
