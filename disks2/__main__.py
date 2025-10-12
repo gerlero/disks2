@@ -1,3 +1,4 @@
+import warnings
 from pathlib import Path
 
 import cv2
@@ -23,8 +24,14 @@ async def detect(imgs: list[Path], /) -> None:
 
         plt.figure()
 
-        img = perspective_crop(img)
-        disks = find_disks(img)
+        try:
+            img = perspective_crop(img)
+            disks = find_disks(img)
+        except ValueError as e:
+            msg = f"Error processing {path}: {e}"
+            warnings.warn(msg, UserWarning, stacklevel=2)
+            continue
+
         for i, (x, y, r) in enumerate(disks, start=1):
             cv2.circle(img, (round(x), round(y)), round(r), (0, 255, 0), 2)
             cv2.circle(img, (round(x), round(y)), 2, (0, 0, 255), 2)
@@ -58,8 +65,14 @@ async def process(imgs: list[Path], /, *, output: Path = Path("output.xlsx")) ->
             msg = f"Could not read image: {path}"
             raise ValueError(msg)
 
-        img = perspective_crop(img)
-        disks = find_disks(img)
+        try:
+            img = perspective_crop(img)
+            disks = find_disks(img)
+        except ValueError as e:
+            msg = f"Error processing {path}: {e}"
+            warnings.warn(msg, UserWarning, stacklevel=2)
+            continue
+
         hsv = cv2.cvtColor(img, cv2.COLOR_BGR2HSV)
         for i, (x, y, r) in enumerate(disks, start=1):
             disk_img = img[round(y - r) : round(y + r), round(x - r) : round(x + r)]
